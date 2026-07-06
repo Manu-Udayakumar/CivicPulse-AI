@@ -1,0 +1,6 @@
+{
+  "name": "CivicPulse AI",
+  "description": "An AI-powered crowdsourced civic issue reporting and resolution platform for smart cities, featuring a cozy, approachable claymorphic UI, smart priority routing, and real-time civic analytics.",
+  "requestFramePermissions": ["camera", "microphone", "geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
