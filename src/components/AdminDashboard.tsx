@@ -21,7 +21,7 @@ export default function AdminDashboard({
   officers,
   onAddOfficer,
 }: AdminDashboardProps) {
-  const [activeTab, setActiveTab] = useState<'analytics' | 'departments' | 'predictions' | 'digital-twin'>('analytics');
+  const [activeTab, setActiveTab] = useState<'analytics' | 'departments' | 'predictions'>('analytics');
   
   // Officer form states
   const [officerName, setOfficerName] = useState('');
@@ -84,12 +84,6 @@ export default function AdminDashboard({
           className={`px-4 py-2 text-xs rounded-xl transition-all font-bold flex items-center gap-1.5 cursor-pointer ${activeTab === 'predictions' ? 'bg-white text-slate-800 shadow-sm border border-slate-200/50' : 'text-slate-550 hover:text-slate-800 hover:bg-slate-50/50'}`}
         >
           <Brain className="w-4 h-4" /> AI Predictions Dashboard
-        </button>
-        <button
-          onClick={() => setActiveTab('digital-twin')}
-          className={`px-4 py-2 text-xs rounded-xl transition-all font-bold flex items-center gap-1.5 cursor-pointer ${activeTab === 'digital-twin' ? 'bg-white text-slate-800 shadow-sm border border-slate-200/50' : 'text-slate-550 hover:text-slate-800 hover:bg-slate-50/50'}`}
-        >
-          <Zap className="w-4 h-4" /> Smart Digital Twin View
         </button>
       </div>
 
@@ -351,73 +345,6 @@ export default function AdminDashboard({
                 ))}
               </tbody>
             </table>
-          </div>
-        </div>
-      )}
-
-      {/*tab 4: smart digital twin view */}
-      {activeTab === 'digital-twin' && (
-        <div className="space-y-6">
-          <div className="space-y-1">
-            <h2 className="text-lg font-display font-bold text-slate-800">Smart City Digital Twin View</h2>
-            <p className="text-xs text-slate-500 font-medium">Isometric sector monitoring representing direct IoT nodes, sewer levels, power grids, and streetlight illumination integrity.</p>
-          </div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
-            {/* Cybernet visualizer */}
-            <div className="lg:col-span-3 clay-card bg-white border-none p-6 h-96 relative overflow-hidden flex items-center justify-center">
-              <div className="absolute inset-0 bg-grid-pattern opacity-5" />
-              
-              {/* Central glowing orb */}
-              <div className="absolute rounded-full w-48 h-48 bg-blue-50 border border-blue-100 animate-ping" style={{ animationDuration: '4s' }} />
-              <div className="absolute rounded-full w-32 h-32 bg-teal-50 border border-teal-100 animate-ping" style={{ animationDuration: '6s' }} />
-
-              <div className="z-10 text-center space-y-4">
-                <CloudLightning className="w-12 h-12 text-blue-500 mx-auto animate-bounce" />
-                <div className="space-y-1">
-                  <span className="font-display font-bold text-slate-800 block">SENSUS DIGITAL CORE ACTIVE</span>
-                  <span className="text-[10px] text-slate-400 font-bold font-mono">14,842 IoT Nodes reporting telemetric integrity</span>
-                </div>
-                <div className="grid grid-cols-4 gap-4 p-4 bg-slate-50 border border-slate-100 rounded-2xl max-w-lg mx-auto">
-                  <div className="text-center">
-                    <span className="text-[9px] text-slate-450 block uppercase font-bold">Drainage Flows</span>
-                    <span className="text-xs font-bold font-mono text-emerald-600">Normal (42%)</span>
-                  </div>
-                  <div className="text-center">
-                    <span className="text-[9px] text-slate-450 block uppercase font-bold">Waste Bins</span>
-                    <span className="text-xs font-bold font-mono text-amber-500">Moderate (68%)</span>
-                  </div>
-                  <div className="text-center">
-                    <span className="text-[9px] text-slate-450 block uppercase font-bold">Grid Loads</span>
-                    <span className="text-xs font-bold font-mono text-emerald-600">Stable (98.2%)</span>
-                  </div>
-                  <div className="text-center">
-                    <span className="text-[9px] text-slate-450 block uppercase font-bold">Water PSI</span>
-                    <span className="text-xs font-bold font-mono text-red-500">High (104 PSI)</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* Twin telemetry details */}
-            <div className="lg:col-span-1 clay-card bg-white border-none p-5 space-y-4 text-xs">
-              <span className="text-[10px] font-bold font-mono text-slate-400 uppercase tracking-wider block">Diagnostics Feed</span>
-
-              {[
-                { title: "Sewer Node #W4-34", detail: "PSI standard. Flowrate 12.5L/s.", ok: true },
-                { title: "Illuminator #A21", detail: "High lux value. Output 42W.", ok: true },
-                { title: "Waste Sensor #S-9", detail: "Level threshold 88%. Alert flag dispatched.", ok: false },
-                { title: "Relay Transformer #E2", detail: "Internal Temp 42C. Optimal load.", ok: true }
-              ].map((iot, idx) => (
-                <div key={idx} className="p-3 bg-slate-50 border border-slate-100 rounded-xl space-y-1">
-                  <div className="flex items-center justify-between">
-                    <span className="font-bold text-slate-700 truncate">{iot.title}</span>
-                    <span className={`w-2 h-2 rounded-full ${iot.ok ? 'bg-emerald-400' : 'bg-amber-400 animate-ping'}`} />
-                  </div>
-                  <p className="text-slate-500 font-medium text-[10px]">{iot.detail}</p>
-                </div>
-              ))}
-            </div>
           </div>
         </div>
       )}

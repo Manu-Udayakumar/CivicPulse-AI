@@ -193,8 +193,11 @@ export default function CitizenPortal({
               alt={currentUser.name}
               className="w-20 h-20 rounded-full border-4 border-white shadow-md object-cover shrink-0"
             />
-            <div className="space-y-2 text-center md:text-left">
-              <h2 className="text-xl font-display font-bold text-slate-800">{currentUser.name}</h2>
+            <div className="space-y-1.5 text-center md:text-left">
+              <div>
+                <h2 className="text-xl font-display font-bold text-slate-800 leading-tight">{currentUser.name}</h2>
+                <span className="text-[11px] text-slate-500 font-mono block mt-1 font-bold">Logon Name: {currentUser.email}</span>
+              </div>
               <div className="flex flex-wrap gap-1.5 justify-center md:justify-start">
                 {currentUser.badges.map((badge, idx) => (
                   <span

@@ -76,7 +76,7 @@ export default function LandingPage({ onEnterApp }: LandingPageProps) {
             onClick={onEnterApp}
             className="w-full sm:w-auto clay-button py-3.5 px-8 font-bold text-white shadow-lg cursor-pointer flex items-center justify-center gap-1"
           >
-            Access Prototype Console <ArrowRight className="w-4 h-4" />
+            Access Platform Console <ArrowRight className="w-4 h-4" />
           </button>
         </motion.div>
 

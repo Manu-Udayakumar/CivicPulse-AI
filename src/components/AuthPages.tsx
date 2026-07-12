@@ -61,10 +61,10 @@ export default function AuthPages({ onLoginSuccess }: AuthPagesProps) {
 
   // Quick Bypass Users list
   const bypassUsers = [
-    { role: UserRole.CITIZEN, name: "Sneha Nair (Citizen)", desc: "Submit reports, view gamification rewards, track timeline" },
-    { role: UserRole.OFFICER, name: "Rajesh Kumar (Officer)", desc: "Manage Kanban lanes, update work progress, request verification" },
-    { role: UserRole.DEPT_ADMIN, name: "Priya Das (Department Admin)", desc: "Track department budgets, commission field staff, predictions" },
-    { role: UserRole.SUPER_ADMIN, name: "Super Administrator", desc: "Access IoT digital twins, global ESG charts, global control nodes" }
+    { role: UserRole.CITIZEN, name: "Aarav Sharma (Citizen)", desc: "Submit reports, view gamification rewards, track timeline" },
+    { role: UserRole.OFFICER, name: "Officer Rajesh Kumar (Officer)", desc: "Manage Kanban lanes, update work progress, request verification" },
+    { role: UserRole.DEPT_ADMIN, name: "Director Neha Patel (Department Admin)", desc: "Track department budgets, commission field staff, predictions" },
+    { role: UserRole.SUPER_ADMIN, name: "Commissioner Sanjay Mehta (Super Admin)", desc: "Access IoT municipal monitors, global ESG charts, global control nodes" }
   ];
 
   return (
@@ -93,7 +93,7 @@ export default function AuthPages({ onLoginSuccess }: AuthPagesProps) {
                 className="space-y-4"
               >
                 <div className="space-y-1">
-                  <label className="text-[10px] font-mono font-bold text-slate-500 uppercase block">Email Address</label>
+                  <label className="text-[10px] font-mono font-bold text-slate-500 uppercase block">Logon Name (Email Address)</label>
                   <div className="relative">
                     <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
                     <input
@@ -168,7 +168,7 @@ export default function AuthPages({ onLoginSuccess }: AuthPagesProps) {
                 className="space-y-3.5"
               >
                 <div className="space-y-1">
-                  <label className="text-[10px] font-mono font-bold text-slate-500 uppercase block">Full Name</label>
+                  <label className="text-[10px] font-mono font-bold text-slate-500 uppercase block">Account Name (Full Display Name)</label>
                   <div className="relative">
                     <User className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
                     <input
@@ -182,7 +182,7 @@ export default function AuthPages({ onLoginSuccess }: AuthPagesProps) {
                 </div>
 
                 <div className="space-y-1">
-                  <label className="text-[10px] font-mono font-bold text-slate-500 uppercase block">Email Coordinates</label>
+                  <label className="text-[10px] font-mono font-bold text-slate-500 uppercase block">Logon Name (Email Coordinates)</label>
                   <input
                     type="email"
                     placeholder="user@smartcity.gov"
@@ -334,7 +334,7 @@ export default function AuthPages({ onLoginSuccess }: AuthPagesProps) {
         <div className="lg:col-span-5 clay-card p-6 space-y-5 flex flex-col justify-between shadow-xl bg-gradient-to-br from-slate-50 to-blue-50/40 border-none">
           <div className="space-y-2">
             <div className="inline-flex items-center gap-1.5 bg-gradient-to-tr from-blue-500 to-teal-400 text-white px-3.5 py-1 rounded-full text-[10px] font-mono font-bold shadow-md shadow-blue-500/15">
-              ✦ PROTOTYPE QUICK ENTRY
+              ✦ SYSTEM QUICK ACCESS
             </div>
             <h3 className="font-display font-bold text-sm text-slate-800">Aesthetic Role Gateway</h3>
             <p className="text-[11px] text-slate-600 leading-relaxed">

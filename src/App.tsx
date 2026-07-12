@@ -12,8 +12,6 @@ import AuthPages from './components/AuthPages';
 import CitizenPortal from './components/CitizenPortal';
 import OfficerDashboard from './components/OfficerDashboard';
 import AdminDashboard from './components/AdminDashboard';
-import MapDashboard from './components/MapDashboard';
-import AiAssistant from './components/AiAssistant';
 
 export default function App() {
   const [currentFlow, setCurrentFlow] = useState<'landing' | 'auth' | 'app'>('landing');
@@ -25,13 +23,6 @@ export default function App() {
   const [departments, setDepartments] = useState<Department[]>(mockDepartments);
   const [predictions, setPredictions] = useState<HotspotPrediction[]>(mockPredictions);
   const [officersList, setOfficersList] = useState<any[]>([]);
-
-  // Workspace sub-tabs (Maps vs Dashboard panels)
-  const [activeWorkspace, setActiveWorkspace] = useState<'map' | 'console'>('console');
-  
-  // Interactive Map State linkage
-  const [selectedComplaintId, setSelectedComplaintId] = useState<string | null>(null);
-  const [showAiChatDrawer, setShowAiChatDrawer] = useState(false);
   const [disasterMode, setDisasterMode] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
 
@@ -80,7 +71,6 @@ export default function App() {
     setCurrentFlow('landing');
     setCurrentRole(null);
     setCurrentUser(null);
-    setShowAiChatDrawer(false);
   };
 
   // Submit Complaint Handler (posts to Express API)
@@ -331,21 +321,6 @@ export default function App() {
 
                 {/* Workspace mode selectors & general utilities */}
                 <div className="flex flex-wrap items-center gap-3">
-                  <div className="grid grid-cols-2 gap-1 p-1 bg-slate-100 border border-slate-200 rounded-xl">
-                    <button
-                      onClick={() => setActiveWorkspace('console')}
-                      className={`px-3 py-1.5 text-[11px] rounded-lg transition-all font-semibold cursor-pointer ${activeWorkspace === 'console' ? 'bg-gradient-to-tr from-blue-500 to-teal-400 text-white font-bold shadow-md shadow-blue-500/10' : 'text-slate-500 hover:text-slate-800'}`}
-                    >
-                      Management Console
-                    </button>
-                    <button
-                      onClick={() => setActiveWorkspace('map')}
-                      className={`px-3 py-1.5 text-[11px] rounded-lg transition-all font-semibold flex items-center justify-center gap-1 cursor-pointer ${activeWorkspace === 'map' ? 'bg-gradient-to-tr from-blue-500 to-teal-400 text-white font-bold shadow-md shadow-blue-500/10' : 'text-slate-500 hover:text-slate-800'}`}
-                    >
-                      Digital Map Twin
-                    </button>
-                  </div>
-
                   {/* Disaster Trigger toggle for SIH feature presentation */}
                   <button
                     onClick={() => setDisasterMode(!disasterMode)}
@@ -355,17 +330,13 @@ export default function App() {
                     <Flame className="w-4 h-4" />
                   </button>
 
-                  {/* Pilot AI Chat trigger */}
-                  <button
-                    onClick={() => setShowAiChatDrawer(!showAiChatDrawer)}
-                    className="bg-white text-blue-600 border border-blue-200 font-semibold text-xs py-2 px-3.5 rounded-xl hover:bg-blue-50 transition flex items-center gap-1 cursor-pointer shadow-sm"
-                  >
-                    <MessageSquare className="w-4 h-4" /> Smart Pilot Chat
-                  </button>
-
-                  {/* Profile avatar logout */}
+                  {/* Profile avatar, Account Name, Logon Name & logout */}
                   <div className="flex items-center gap-3 border-l border-slate-200 pl-3">
                     <img src={currentUser.avatar} alt="User Avatar" className="w-8 h-8 rounded-full border border-slate-200 object-cover" />
+                    <div className="hidden sm:block text-left">
+                      <span className="block text-xs font-bold text-slate-700 leading-none">{currentUser.name}</span>
+                      <span className="block text-[9px] text-slate-400 font-medium font-mono mt-0.5">Logon: {currentUser.email}</span>
+                    </div>
                     <button
                       onClick={handleLogout}
                       className="p-2 bg-slate-100 hover:bg-red-50 text-slate-500 hover:text-red-600 rounded-xl transition cursor-pointer"
@@ -397,64 +368,45 @@ export default function App() {
                   <div className="transition-all duration-300">
                     
                     {/* Active Console Sub-View */}
-                    {activeWorkspace === 'console' && (
-                      <div className="space-y-6">
-                        {currentRole === UserRole.CITIZEN && (
-                          <CitizenPortal
-                            currentUser={currentUser}
-                            complaints={complaints}
-                            onSubmitComplaint={handleSubmitComplaint}
-                            onUpvoteComplaint={handleUpvoteComplaint}
-                            onAddComment={handleAddComment}
-                            onVerifyResolution={handleVerifyResolution}
-                          />
-                        )}
+                    <div className="space-y-6">
+                      {currentRole === UserRole.CITIZEN && (
+                        <CitizenPortal
+                          currentUser={currentUser}
+                          complaints={complaints}
+                          onSubmitComplaint={handleSubmitComplaint}
+                          onUpvoteComplaint={handleUpvoteComplaint}
+                          onAddComment={handleAddComment}
+                          onVerifyResolution={handleVerifyResolution}
+                        />
+                      )}
 
-                        {currentRole === UserRole.OFFICER && (
-                          <OfficerDashboard
-                            currentUser={currentUser}
-                            complaints={complaints}
-                            onUpdateStatus={handleUpdateStatus}
-                          />
-                        )}
+                      {currentRole === UserRole.OFFICER && (
+                        <OfficerDashboard
+                          currentUser={currentUser}
+                          complaints={complaints}
+                          onUpdateStatus={handleUpdateStatus}
+                        />
+                      )}
 
-                        {(currentRole === UserRole.DEPT_ADMIN || currentRole === UserRole.SUPER_ADMIN) && (
-                          <AdminDashboard
-                            currentUser={currentUser}
-                            departments={departments}
-                            predictions={predictions}
-                            complaints={complaints}
-                            officers={officersList}
-                            onAddOfficer={handleAddOfficer}
-                          />
-                        )}
-                      </div>
-                    )}
-
-                    {/* Active Interactive map overlay twin */}
-                    {activeWorkspace === 'map' && (
-                      <MapDashboard
-                        complaints={complaints}
-                        predictions={predictions}
-                        selectedComplaintId={selectedComplaintId}
-                        onSelectComplaint={(c) => {
-                          setSelectedComplaintId(c.id);
-                          // Shift panel to console for immediate tracking action!
-                          setActiveWorkspace('console');
-                        }}
-                      />
-                    )}
+                      {(currentRole === UserRole.DEPT_ADMIN || currentRole === UserRole.SUPER_ADMIN) && (
+                        <AdminDashboard
+                          currentUser={currentUser}
+                          departments={departments}
+                          predictions={predictions}
+                          complaints={complaints}
+                          officers={officersList}
+                          onAddOfficer={handleAddOfficer}
+                        />
+                      )}
+                    </div>
 
                   </div>
                 )}
 
               </div>
 
-              {/* Right Column / Sidebar: AI smart assistant + active alerts index */}
+              {/* Right Column / Sidebar: active alerts index */}
               <div className="lg:col-span-4 space-y-6">
-                {/* Smart Pilot Assistant Widget */}
-                <AiAssistant />
-
                 {/* Regional Alerts Monitor Feed */}
                 <div className="p-5 clay-card border-none space-y-3.5 text-xs">
                   <div className="flex items-center justify-between border-b border-slate-100 pb-2">
